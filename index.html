@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B87218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Spain Trip">
+<title>Northern Spain · May 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F0E8;
+  --bg-card: #FFFFFF;
+  --border: rgba(0,0,0,0.08);
+  --border-hover: rgba(0,0,0,0.16);
+  --text: #1C1814;
+  --text-muted: #7A736A;
+  --text-dim: #B8B0A6;
+  --gold: #B87218;
+  --gold-dim: rgba(184,114,24,0.10);
+  --teal: #0A8F7E;
+  --teal-dim: rgba(10,143,126,0.10);
+  --coral: #C94040;
+  --green: #2E8A4E;
+  --purple: #6B4FCF;
+  --blue: #2563EB;
+  --orange: #C4620E;
+  --fuel: #D97706;
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px 24px 60px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 85%, rgba(184,114,24,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 65% at 88% 12%, rgba(10,143,126,0.10) 0%, transparent 55%),
+    linear-gradient(160deg, #EDE5D5 0%, #F2EBE0 55%, #EDE5D5 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 880px; margin: 0 auto; width: 100%;
+  animation: fadeUp 0.7s ease both;
+}
+.trip-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(184,114,24,0.28);
+  color: var(--gold);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 10vw, 100px);
+  font-weight: 700; line-height: 0.88;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.hero-dates { font-size: 17px; color: var(--text-muted); font-weight: 300; }
+.hero-stats { display: flex; gap: 16px; }
+.hero-stat { font-size: 12px; color: var(--text-dim); }
+.hero-stat b { color: var(--text); font-weight: 600; }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  margin-top: 20px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.progress-dots {
+  display: flex; gap: 5px; align-items: center;
+}
+.progress-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(0,0,0,0.12);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.progress-dot.done   { background: rgba(184,114,24,0.45); }
+.progress-dot.today  { background: var(--gold); width: 12px; height: 12px; box-shadow: 0 0 0 3px rgba(184,114,24,0.20); }
+.progress-dot.future { background: rgba(0,0,0,0.10); }
+.progress-label {
+  font-size: 12px; color: var(--text-muted); white-space: nowrap;
+}
+.progress-label b { color: var(--text); font-weight: 600; }
+
+/* ── TODAY BANNER ── */
+.today-wrap {
+  max-width: 880px; margin: -32px auto 0;
+  padding: 0 20px; position: relative; z-index: 20;
+  animation: fadeUp 0.7s 0.12s ease both;
+}
+.today-card {
+  background:
+    linear-gradient(135deg, rgba(184,114,24,0.10), rgba(184,114,24,0.03)),
+    #F8F3EA;
+  border: 1px solid rgba(184,114,24,0.28);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.06);
+}
+.today-card.pre {
+  background:
+    linear-gradient(135deg, rgba(10,143,126,0.09), rgba(10,143,126,0.02)),
+    #F4F4EC;
+  border-color: rgba(10,143,126,0.25);
+}
+.today-card.done {
+  background:
+    linear-gradient(135deg, rgba(46,138,78,0.09), rgba(46,138,78,0.02)),
+    #F4F4EC;
+  border-color: rgba(46,138,78,0.25);
+}
+.today-icon {
+  width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: rgba(0,0,0,0.05);
+}
+.today-info { flex: 1; min-width: 0; }
+.today-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.13em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 3px;
+}
+.today-card.pre .today-label { color: var(--teal); }
+.today-card.done .today-label { color: var(--green); }
+.today-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 600; color: var(--text);
+  margin-bottom: 3px; line-height: 1.2;
+}
+.today-summary { font-size: 13px; color: var(--text-muted); }
+.today-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 10px; font-size: 12px; font-weight: 600;
+  color: var(--gold); text-decoration: none; letter-spacing: 0.04em;
+  transition: opacity 0.15s;
+}
+.today-link:hover { opacity: 0.65; }
+.today-card.pre .today-link { color: var(--teal); }
+
+/* ── DAY NAV ── */
+.day-nav {
+  position: sticky; top: 0; z-index: 100;
+  padding: 10px 20px;
+  background: rgba(244,240,232,0.92);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  margin-top: 24px;
+  animation: fadeIn 0.4s 0.3s ease both;
+}
+.day-nav-inner {
+  max-width: 880px; margin: 0 auto;
+  display: flex; gap: 5px;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+.day-nav-inner::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex-shrink: 0;
+  padding: 5px 13px; border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.18s; white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.day-pill:hover { border-color: var(--border-hover); color: var(--text); background: rgba(0,0,0,0.04); }
+.day-pill.active { background: var(--gold-dim); border-color: rgba(184,114,24,0.35); color: var(--gold); }
+.day-pill.past { opacity: 0.45; }
+
+/* ── TIMELINE ── */
+.timeline-wrap {
+  max-width: 880px; margin: 28px auto 72px;
+  padding: 0 20px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* ── DAY CARD ── */
+.day-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+.day-card:hover { border-color: var(--border-hover); box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+.day-card.active { border-color: rgba(184,114,24,0.35); box-shadow: 0 2px 12px rgba(184,114,24,0.10); }
+
+.day-header {
+  padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+  transition: background 0.18s; user-select: none;
+}
+.day-header:hover { background: rgba(0,0,0,0.02); }
+
+.day-num {
+  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-weight: 700;
+  background: var(--gold-dim); color: var(--gold);
+  transition: all 0.2s;
+}
+.day-card.active .day-num { background: var(--gold); color: #FFFFFF; }
+
+.day-meta { flex: 1; min-width: 0; }
+.day-date {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-dim); margin-bottom: 1px;
+}
+.day-card.active .day-date { color: var(--gold); }
+.day-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 600; color: var(--text);
+  margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.day-hl { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.day-emoji { font-size: 20px; flex-shrink: 0; }
+.chevron { flex-shrink: 0; color: var(--text-dim); transition: transform 0.32s ease; }
+.day-card.open .chevron { transform: rotate(180deg); }
+
+/* ── ACCORDION ── */
+.day-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+  border-top: 1px solid transparent;
+}
+.day-card.open .day-body {
+  grid-template-rows: 1fr;
+  border-top-color: var(--border);
+}
+.day-body-inner { overflow: hidden; }
+.day-body-pad { padding: 4px 20px 22px; }
+
+/* ── ACTIVITIES ── */
+.act-list { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; }
+.act-item {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 9px 10px; border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+.act-item:hover { background: rgba(0,0,0,0.03); }
+.act-icon {
+  width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; margin-top: 1px;
+}
+.act-content { flex: 1; min-width: 0; }
+.act-time {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.07em;
+  color: var(--text-dim); margin-bottom: 1px; text-transform: uppercase;
+}
+.act-text { font-size: 13.5px; color: var(--text); line-height: 1.4; }
+.act-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
+
+/* activity type bg tints */
+.t-drive .act-icon { background: rgba(37,99,235,0.09); }
+.t-hike  .act-icon { background: rgba(46,138,78,0.09); }
+.t-food  .act-icon { background: rgba(196,98,14,0.09); }
+.t-cult  .act-icon { background: rgba(107,79,207,0.09); }
+.t-coast .act-icon { background: rgba(10,143,126,0.09); }
+.t-surf  .act-icon { background: rgba(6,155,211,0.09); }
+.t-view  .act-icon { background: rgba(184,114,24,0.09); }
+.t-note  .act-icon { background: rgba(201,64,64,0.09); }
+.t-hotel .act-icon { background: rgba(107,79,207,0.09); }
+.t-cab   .act-icon { background: rgba(184,114,24,0.09); }
+.t-coff  .act-icon { background: rgba(196,98,14,0.09); }
+.t-fuel  .act-icon { background: rgba(217,119,6,0.12); }
+
+/* map link */
+.mlink {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; color: var(--teal); text-decoration: none;
+  font-weight: 500; margin-top: 4px; opacity: 0.85; transition: opacity 0.15s;
+}
+.mlink:hover { opacity: 1; }
+
+/* booked badge */
+.booked {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  background: rgba(46,138,78,0.10); border: 1px solid rgba(46,138,78,0.25);
+  color: var(--green); padding: 1px 7px; border-radius: 100px; margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* accommodation block */
+.accom {
+  margin-top: 14px; padding: 12px 14px;
+  background: rgba(107,79,207,0.06);
+  border: 1px solid rgba(107,79,207,0.16);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; gap: 10px;
+}
+.accom-icon { font-size: 18px; flex-shrink: 0; }
+.accom-info { flex: 1; min-width: 0; }
+.accom-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--purple); margin-bottom: 2px;
+}
+.accom-name { font-size: 13px; color: var(--text); font-weight: 500; }
+.accom-addr { font-size: 11px; color: var(--text-muted); }
+.copy-btn {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 6px;
+  border: 1px solid rgba(107,79,207,0.22);
+  background: rgba(107,79,207,0.07);
+  color: var(--purple); font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.copy-btn:hover { background: rgba(107,79,207,0.13); border-color: rgba(107,79,207,0.35); }
+.copy-btn.copied { background: rgba(46,138,78,0.10); border-color: rgba(46,138,78,0.30); color: var(--green); }
+
+/* notes block */
+.notes {
+  margin-top: 10px; padding: 10px 14px;
+  background: rgba(201,64,64,0.05);
+  border: 1px solid rgba(201,64,64,0.16);
+  border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--text-muted); line-height: 1.6;
+}
+.notes b {
+  display: block; margin-bottom: 3px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--coral);
+}
+
+/* fuel tip block */
+.fuel-tip {
+  margin-top: 10px; padding: 10px 14px;
+  background: rgba(217,119,6,0.07);
+  border: 1px solid rgba(217,119,6,0.22);
+  border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--text-muted); line-height: 1.6;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.fuel-tip-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.fuel-tip-body b {
+  display: block; margin-bottom: 2px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--fuel);
+}
+
+/* nearby (skipped) section */
+.nearby-section {
+  margin-top: 10px;
+}
+.nearby-toggle {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; user-select: none;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-dim);
+  transition: background 0.15s, color 0.15s;
+  border: none; background: transparent; font-family: 'DM Sans', sans-serif;
+  width: 100%; text-align: left;
+}
+.nearby-toggle:hover { background: rgba(0,0,0,0.03); color: var(--text-muted); }
+.nearby-toggle svg { transition: transform 0.25s ease; }
+.nearby-toggle.open svg { transform: rotate(180deg); }
+.nearby-list {
+  display: none; flex-direction: column; gap: 1px;
+  padding: 2px 0 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+.nearby-list.open { display: flex; }
+
+/* ── BOOKINGS ── */
+.book-section {
+  max-width: 880px; margin: 0 auto 80px; padding: 0 20px;
+}
+.book-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 600; margin-bottom: 14px;
+}
+.book-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
+}
+.book-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.book-status {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--green); margin-bottom: 6px;
+}
+.book-name { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.book-detail { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 28px 20px 44px;
+  color: var(--text-dim); font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.day-card { animation: fadeUp 0.45s ease both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 580px) {
+  .hero { min-height: 260px; padding: 32px 16px 44px; }
+  .hero h1 { font-size: clamp(44px, 13vw, 72px); }
+  .today-wrap { padding: 0 12px; }
+  .today-card { gap: 10px; }
+  .day-nav { padding: 9px 12px; }
+  .timeline-wrap { padding: 0 12px; margin-top: 20px; }
+  .day-header { padding: 15px 14px; gap: 10px; }
+  .day-body-pad { padding: 4px 14px 18px; }
+  .day-emoji { display: none; }
+  .book-section { padding: 0 12px; }
+  .copy-btn span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="trip-badge">
+      <svg width="6" height="6" viewBox="0 0 6 6"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
+      Road Trip · Spain
+    </div>
+    <h1><em>Northern</em><br>Spain</h1>
+    <div class="hero-meta">
+      <div class="hero-dates">May 12 – 21, 2026</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>10</b> days</div>
+        <div class="hero-stat"><b>5</b> bases</div>
+        <div class="hero-stat"><b>∞</b> pintxos</div>
+      </div>
+    </div>
+    <div class="progress-wrap" id="progressWrap"></div>
+  </div>
+</header>
+
+<!-- ── TODAY BANNER ── -->
+<div class="today-wrap">
+  <div id="todayCard" class="today-card pre">
+    <div class="today-icon">🗓️</div>
+    <div class="today-info">
+      <div class="today-label" id="todayLabel">Loading…</div>
+      <div class="today-title" id="todayTitle"></div>
+      <div class="today-summary" id="todaySummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DAY NAV ── -->
+<nav class="day-nav">
+  <div class="day-nav-inner" id="dayNav"></div>
+</nav>
+
+<!-- ── TIMELINE ── -->
+<main class="timeline-wrap" id="timeline"></main>
+
+<!-- ── BOOKINGS ── -->
+<section class="book-section">
+  <div class="book-title">Confirmed Bookings</div>
+  <div class="book-grid">
+    <div class="book-card">
+      <div class="book-status">✓ Confirmed</div>
+      <div class="book-name">4×4 Cares Return Transfer</div>
+      <div class="book-detail">Day 3 · 15:00 pickup at Caín<br>Pandetrave + Áliva crossing</div>
+    </div>
+    <div class="book-card">
+      <div class="book-status">✓ Confirmed</div>
+      <div class="book-name">ALSA Covadonga Lakes Shuttle</div>
+      <div class="book-detail">Day 5 · 12:00 up / 14:50 down</div>
+    </div>
+    <div class="book-card">
+      <div class="book-status">✓ Confirmed</div>
+      <div class="book-name">Surf — Kresala Surf Eskola</div>
+      <div class="book-detail">Day 8 · 09:30, 1.5 hours</div>
+    </div>
+    <div class="book-card">
+      <div class="book-status">✓ Confirmed</div>
+      <div class="book-name">Surf — Kresala Surf Eskola</div>
+      <div class="book-detail">Day 9 · 10:30</div>
+    </div>
+  </div>
+</section>
+
+<footer>Northern Spain Road Trip · May 12–21, 2026</footer>
+
+<script>
+const days = [
+  {
+    n:1, date:'2026-05-12', wd:'Tuesday', mo:'May 12',
+    title:'Bilbao', sub:'Arrival Day', emoji:'🌆',
+    hl:'Arrive & collect car · Casco Viejo evening',
+    accom:{name:'Bilbao',addr:'Pedro Cortés 8, 48006 Bilbao',url:'https://maps.app.goo.gl/BUmzkK8N5kUCGNRTA'},
+    acts:[
+      {t:'Arrival', type:'drive', ic:'✈️', text:'Arrive Bilbao Airport, collect rental car, check in', url:'https://www.google.com/maps/search/?api=1&query=Bilbao+Airport'},
+      {t:'Evening', type:'cult', ic:'🏘️', text:'Casco Viejo & Plaza Nueva', url:'https://www.google.com/maps/search/?api=1&query=Casco+Viejo+Bilbao'},
+      {t:'Optional', type:'view', ic:'🎭', text:'Guggenheim exterior + riverside walk', url:'https://www.google.com/maps/search/?api=1&query=Guggenheim+Museum+Bilbao'},
+    ]
+  },
+  {
+    n:2, date:'2026-05-13', wd:'Wednesday', mo:'May 13',
+    title:'Bilbao → Potes', sub:'Basque Coast Drive', emoji:'🌊',
+    hl:'Gaztelugatxe · Bermeo · Hermida Gorge',
+    accom:{name:'Potes',addr:'',url:'https://maps.app.goo.gl/1B6D3QdYyducna7P9'},
+    fuel:'Fill up in Torrelavega or Unquera before the Hermida Gorge — last reliable stations before Potes. Avoid running low in the mountains.',
+    acts:[
+      {t:'08:30', type:'drive', ic:'🚗', text:'Check out, depart Bilbao'},
+      {t:'09:15', type:'hike', ic:'⛪', text:'San Juan de Gaztelugatxe — walk to hermitage (~2 h)', url:'https://www.google.com/maps/search/?api=1&query=San+Juan+de+Gaztelugatxe'},
+      {t:'11:30', type:'food', ic:'🍽️', text:'Bermeo — ALAKRANA lunch + harbor walk', url:'https://www.google.com/maps/search/?api=1&query=ALAKRANA+Bermeo', sub:'Arostegi Kalea, 3-5'},
+      {t:'13:00', type:'drive', ic:'🚗', text:'Depart Bermeo, drive west on A-8'},
+      {t:'14:45', type:'coff', ic:'☕', text:'San Vicente de la Barquera — coffee & walk', url:'https://www.google.com/maps/search/?api=1&query=San+Vicente+de+la+Barquera', sub:'Puente de la Maza for Picos backdrop (~45 min)'},
+      {t:'16:00', type:'view', ic:'🗻', text:'Mirador de Santa Catalina — Hermida Gorge', url:'https://www.google.com/maps/search/?api=1&query=Mirador+Santa+Catalina+La+Hermida', sub:'Drive nearly to top, short walk to platforms (~30–45 min)'},
+      {t:'17:00', type:'hotel', ic:'🏠', text:'Arrive Potes'},
+      {t:'Dinner', type:'food', ic:'🍽️', text:'Anybun (alt: El Cántón / La Soldrería)', url:'https://www.google.com/maps/search/?api=1&query=Anybun+Potes'},
+    ]
+  },
+  {
+    n:3, date:'2026-05-14', wd:'Thursday', mo:'May 14',
+    title:'Ruta del Cares', sub:'Epic Gorge Hike', emoji:'🥾',
+    hl:'12 km gorge trail · 4×4 mountain return',
+    accom:{name:'Potes',addr:'',url:'https://maps.app.goo.gl/1B6D3QdYyducna7P9'},
+    notes:'Bring: hiking shoes, 1.5–2 L water, snacks, wind/rain layer, cash.',
+    fuel:'Fill up in Potes before 07:30 departure — no fuel stations en route to Poncebos or in the gorge.',
+    acts:[
+      {t:'07:00', type:'coff', ic:'☕', text:'Coffee, breakfast'},
+      {t:'07:30', type:'drive', ic:'🚗', text:'Depart Potes for Poncebos'},
+      {t:'08:30', type:'drive', ic:'🅿️', text:'Arrive Poncebos, park', url:'https://www.google.com/maps/search/?api=1&query=Poncebos+Picos+de+Europa'},
+      {t:'09:00', type:'hike', ic:'🥾', text:'Start Ruta del Cares — Poncebos → Caín (12 km)'},
+      {t:'13:45', type:'food', ic:'🍽️', text:'Arrive Caín — lunch', url:'https://www.google.com/maps/search/?api=1&query=Cain+de+Valdeon'},
+      {t:'15:00', type:'drive', ic:'🚙', text:'4×4 pickup at Caín', booked:true, sub:'Pandetrave + Áliva crossing, south to north. Passes behind Fuente Dé cable car (no stop).'},
+      {t:'19:15', type:'drive', ic:'🚗', text:'Arrive Poncebos, retrieve car'},
+      {t:'20:15', type:'hotel', ic:'🏠', text:'Arrive Potes'},
+      {t:'Dinner', type:'food', ic:'🍽️', text:'La Barrica de Potes (alt: El Cántón / La Soldrería)', url:'https://www.google.com/maps/search/?api=1&query=La+Barrica+de+Potes'},
+    ]
+  },
+  {
+    n:4, date:'2026-05-15', wd:'Friday', mo:'May 15',
+    title:'Fuente Dé + Riaño', sub:'Cable Car & Spanish Fjords', emoji:'🚡',
+    hl:'Cable car to 1,800 m · Riaño reservoir miradors',
+    accom:{name:'Potes',addr:'',url:'https://maps.app.goo.gl/1B6D3QdYyducna7P9'},
+    notes:'Long day — ~4 h driving total. Bring layers for both sites.',
+    fuel:'Fill up in Potes before departing — no fuel between Fuente Dé and Riaño (Puerto de San Glorio is isolated). Riaño has a station if you\'re running low.',
+    acts:[
+      {t:'08:30', type:'coff', ic:'☕', text:'Breakfast in Potes'},
+      {t:'09:00', type:'drive', ic:'🚗', text:'Drive to Fuente Dé (~30 min)'},
+      {t:'09:30–11:30', type:'cab', ic:'🚡', text:'Fuente Dé — cable car to upper station', url:'https://www.google.com/maps/search/?api=1&query=Teleferico+Fuente+De', sub:'Mirador del Cable · short ridge walk near upper station'},
+      {t:'11:30', type:'drive', ic:'🚗', text:'Drive to Riaño via Puerto de San Glorio', url:'https://www.google.com/maps/search/?api=1&query=Puerto+de+San+Glorio', sub:'Scenic mountain pass ~1 h 30 min · brief stop at top if clear'},
+      {t:'13:00', type:'view', ic:'🗻', text:'Mirador a Riaño ⭐4.9 — first view of the "Spanish Fjords"', url:'https://www.google.com/maps/search/?api=1&query=Mirador+a+Riano+Leon', sub:'Reservoir with Pico Gilbo & Yordas behind (~20 min)'},
+      {t:'13:45–15:00', type:'food', ic:'🍽️', text:'Lunch in Riaño', url:'https://www.google.com/maps/search/?api=1&query=Riano+Leon'},
+      {t:'15:00', type:'view', ic:'⛰️', text:'Mirador Alto Valcayo ⭐4.8', url:'https://www.google.com/maps/search/?api=1&query=Mirador+Alto+Valcayo+Riano', sub:'Highest viewpoint · old watchtower · giant swing on site (~45 min)'},
+      {t:'15:45', type:'view', ic:'🌅', text:'Mirador de Las Hazas ⭐4.8', url:'https://www.google.com/maps/search/?api=1&query=Mirador+de+Las+Hazas+Riano', sub:'Sunset-facing across reservoir, peaks behind (~30 min)'},
+      {t:'16:15', type:'view', ic:'📸', text:'Mirador Pantano de Riaño ⭐4.8 — optional', url:'https://www.google.com/maps/search/?api=1&query=Mirador+Pantano+de+Riano'},
+      {t:'~17:00', type:'drive', ic:'🚗', text:'Depart Riaño → Potes via San Glorio'},
+      {t:'~18:30', type:'hotel', ic:'🏠', text:'Arrive Potes'},
+      {t:'Dinner', type:'food', ic:'🍽️', text:'El Cántón or La Soldrería', url:'https://www.google.com/maps/search/?api=1&query=El+Canton+Potes'},
+    ],
+    nearby:[
+      {ic:'⭐', text:'Mirador de Las Biescas', sub:'4.9★ — requires 2.5 km walk each way · only if energy allows', url:'https://www.google.com/maps/search/?api=1&query=Mirador+de+Las+Biescas'},
+      {ic:'🏘️', text:'Mogrovejo', sub:'Medieval village, well-preserved · 10 min detour', url:'https://www.google.com/maps/search/?api=1&query=Mogrovejo+Cantabria'},
+      {ic:'⛪', text:'Santo Toribio de Liébana Monastery', sub:'One of Christianity\'s most important relics · near Potes', url:'https://www.google.com/maps/search/?api=1&query=Santo+Toribio+de+Liebana'},
+      {ic:'🕌', text:'Iglesia de Santa María de Lebeña', sub:'10th-century pre-Romanesque gem · 15 min from Potes', url:'https://www.google.com/maps/search/?api=1&query=Santa+Maria+de+Lebena'},
+      {ic:'♨️', text:'Balneario La Hermida', sub:'Hot springs in the gorge · good for sore legs after the Cares hike', url:'https://www.google.com/maps/search/?api=1&query=Balneario+La+Hermida'},
+    ]
+  },
+  {
+    n:5, date:'2026-05-16', wd:'Saturday', mo:'May 16',
+    title:'Covadonga → Santander', sub:'Holy Sanctuary & Sacred Lakes', emoji:'⛪',
+    hl:'Covadonga Sanctuary · Glacial lakes shuttle · Santander',
+    accom:{name:'Santander',addr:'',url:'https://maps.app.goo.gl/c42SfcQzhs5p8TYt8'},
+    notes:'Lakes road is shuttle-only this day — ALSA tickets booked. Bring: layers, rain shell.',
+    fuel:'Fill up in Cangas de Onís — last reliable station before Covadonga. No fuel available past the sanctuary.',
+    acts:[
+      {t:'08:00', type:'drive', ic:'🚗', text:'Check out, depart Potes'},
+      {t:'09:15', type:'view', ic:'🗻', text:'Mirador del Pozo de la Oración', url:'https://www.google.com/maps/search/?api=1&query=Mirador+Pozo+de+la+Oracion'},
+      {t:'10:30', type:'cult', ic:'🌉', text:'Cangas de Onís — Roman bridge', url:'https://www.google.com/maps/search/?api=1&query=Puente+Romano+Cangas+de+Onis'},
+      {t:'11:00', type:'cult', ic:'🅿️', text:'Arrive Covadonga — park at P5 El Peregrino', url:'https://www.google.com/maps/search/?api=1&query=P5+El+Peregrino+Covadonga'},
+      {t:'11:00–12:00', type:'cult', ic:'⛪', text:'Covadonga Sanctuary', url:'https://www.google.com/maps/search/?api=1&query=Santuario+de+Covadonga', sub:'Basilica de Santa María la Real · Santa Cueva (Holy Cave)'},
+      {t:'12:00', type:'drive', ic:'🚌', text:'Shuttle bus up to the Lakes', booked:true},
+      {t:'12:30–14:50', type:'hike', ic:'🏔️', text:'Lago Enol + Lago Ercina + miradors', url:'https://www.google.com/maps/search/?api=1&query=Lago+Enol+Covadonga', sub:'Mirador de la Reina · Entrelagos · del Príncipe · walk between lakes (~20 min)'},
+      {t:'14:50', type:'drive', ic:'🚌', text:'Shuttle back down', booked:true},
+      {t:'15:30', type:'food', ic:'🍽️', text:'Late lunch in Cangas de Onís or Arenas de Cabrales', url:'https://www.google.com/maps/search/?api=1&query=Arenas+de+Cabrales'},
+      {t:'17:00', type:'drive', ic:'🚗', text:'Depart toward Santander via A-8'},
+      {t:'19:00', type:'hotel', ic:'🏠', text:'Arrive Santander'},
+    ]
+  },
+  {
+    n:6, date:'2026-05-17', wd:'Sunday', mo:'May 17',
+    title:'Santander & Cantabria', sub:'Caves, Cliffs & Coast', emoji:'🎨',
+    hl:'Altamira Museum · Santillana del Mar · Cabo Mayor',
+    accom:{name:'Santander',addr:'',url:'https://maps.app.goo.gl/c42SfcQzhs5p8TYt8'},
+    notes:'Altamira Museum closes 15:00 — visit before lunch if going.',
+    acts:[
+      {t:'Morning', type:'coast', ic:'🌊', text:'Sardinero promenade', url:'https://www.google.com/maps/search/?api=1&query=Playa+del+Sardinero+Santander'},
+      {t:'Morning', type:'view', ic:'🏰', text:'Magdalena Peninsula + Palace grounds', url:'https://www.google.com/maps/search/?api=1&query=Peninsula+de+la+Magdalena+Santander'},
+      {t:'Mid-morning', type:'drive', ic:'🚗', text:'Drive to Santillana del Mar (~30 min)', url:'https://www.google.com/maps/search/?api=1&query=Santillana+del+Mar'},
+      {t:'Mid-morning', type:'cult', ic:'🎨', text:'Altamira Museum — replica cave (~1.5 h)', url:'https://www.google.com/maps/search/?api=1&query=Museo+de+Altamira', sub:'⚠️ Closes 15:00 — visit first!'},
+      {t:'Lunch', type:'food', ic:'🍽️', text:'Santillana del Mar old town + lunch'},
+      {t:'Afternoon', type:'view', ic:'🌅', text:'Mirador del Faro de Cabo Mayor', url:'https://www.google.com/maps/search/?api=1&query=Faro+de+Cabo+Mayor+Santander'},
+      {t:'Afternoon', type:'coast', ic:'🌊', text:'Parque de Cabo Mayor', url:'https://www.google.com/maps/search/?api=1&query=Parque+de+Cabo+Mayor'},
+      {t:'Afternoon', type:'view', ic:'📸', text:'Mirador de la Virgen del Mar', url:'https://www.google.com/maps/search/?api=1&query=Virgen+del+Mar+Santander'},
+    ]
+  },
+  {
+    n:7, date:'2026-05-18', wd:'Monday', mo:'May 18',
+    title:'Santander → San Sebastián', sub:'Coastal Drive East', emoji:'🌅',
+    hl:'Lekeitio harbor · La Concha sunset promenade',
+    accom:{name:'San Sebastián',addr:'',url:'https://maps.app.goo.gl/N9bjGmLQDsEAPWDe7'},
+    acts:[
+      {t:'Morning', type:'coff', ic:'☕', text:'Relaxed departure from Santander'},
+      {t:'Optional', type:'cult', ic:'🏰', text:'Castro Urdiales — medieval harbor, castle/church hill', url:'https://www.google.com/maps/search/?api=1&query=Castro+Urdiales'},
+      {t:'Optional', type:'coast', ic:'🌊', text:'Lekeitio — harbor, sandy beach, walkable old town', url:'https://www.google.com/maps/search/?api=1&query=Lekeitio', sub:'Lunch option · optional walk to Faro de Santa Catalina lighthouse'},
+      {t:'Afternoon', type:'drive', ic:'🚗', text:'Drive to San Sebastián, check in'},
+      {t:'Evening', type:'coast', ic:'🌊', text:'La Concha promenade at sunset', url:'https://www.google.com/maps/search/?api=1&query=Playa+de+la+Concha+San+Sebastian'},
+      {t:'Evening', type:'hike', ic:'⛰️', text:'Optional: Monte Urgull', url:'https://www.google.com/maps/search/?api=1&query=Monte+Urgull+San+Sebastian'},
+    ]
+  },
+  {
+    n:8, date:'2026-05-19', wd:'Tuesday', mo:'May 19',
+    title:'San Sebastián', sub:'Surf · Flysch · Sunset', emoji:'🏄',
+    hl:'Surf lesson · Zumaia flysch cliffs · Monte Igueldo',
+    accom:{name:'San Sebastián',addr:'',url:'https://maps.app.goo.gl/N9bjGmLQDsEAPWDe7'},
+    acts:[
+      {t:'08:30', type:'coff', ic:'☕', text:'Breakfast'},
+      {t:'09:30–11:00', type:'surf', ic:'🏄', text:'Surf at Kresala Surf Eskola', booked:true, url:'https://www.google.com/maps/search/?api=1&query=Kresala+Surf+Eskola+San+Sebastian'},
+      {t:'11:00–12:00', type:'coff', ic:'🚿', text:'Shower, change, light meal'},
+      {t:'12:00', type:'drive', ic:'🚗', text:'Drive to Zumaia (~30 min)', url:'https://www.google.com/maps/search/?api=1&query=Zumaia'},
+      {t:'Zumaia', type:'coast', ic:'🪨', text:'Itzurun Beach + Flysch cliffs', url:'https://www.google.com/maps/search/?api=1&query=Playa+de+Itzurun+Zumaia', sub:'Optional walk on flysch trail'},
+      {t:'Continue', type:'coast', ic:'🌊', text:'Getaria — harbor + Mount San Antón viewpoint', url:'https://www.google.com/maps/search/?api=1&query=Getaria'},
+      {t:'Evening', type:'view', ic:'🌊', text:'Peine del Viento — Eduardo Chillida sculptures', url:'https://www.google.com/maps/search/?api=1&query=Peine+del+Viento+San+Sebastian'},
+      {t:'Sunset', type:'view', ic:'🌅', text:'Monte Igueldo funicular — sunset / blue hour', url:'https://www.google.com/maps/search/?api=1&query=Funicular+Monte+Igueldo'},
+    ]
+  },
+  {
+    n:9, date:'2026-05-20', wd:'Wednesday', mo:'May 20',
+    title:'San Sebastián → France → Bilbao', sub:'France Detour & Pintxos Night', emoji:'🥐',
+    hl:'Surf · Saint-Jean-de-Luz · Bilbao pintxos crawl',
+    accom:{name:'Bilbao',addr:'',url:'https://maps.app.goo.gl/Xm6m9DvUkyi49PdR8'},
+    notes:'Confirm rental allows France. Tolls on French autoroutes. Fallback: skip France, drive straight (arrive ~15:00).',
+    acts:[
+      {t:'09:30', type:'coff', ic:'☕', text:'Breakfast'},
+      {t:'10:30–12:00', type:'surf', ic:'🏄', text:'Surf at Kresala Surf Eskola', booked:true, url:'https://www.google.com/maps/search/?api=1&query=Kresala+Surf+Eskola+San+Sebastian'},
+      {t:'12:00–13:00', type:'coff', ic:'🚿', text:'Shower, change, check out, light snack'},
+      {t:'13:00', type:'drive', ic:'🚗', text:'Depart San Sebastián'},
+      {t:'13:45', type:'cult', ic:'🇫🇷', text:'Arrive Saint-Jean-de-Luz, France', url:'https://www.google.com/maps/search/?api=1&query=Saint+Jean+de+Luz'},
+      {t:'13:45–14:45', type:'food', ic:'🍽️', text:'Lunch in Saint-Jean-de-Luz'},
+      {t:'14:45–16:00', type:'cult', ic:'🚶', text:'Harbor → Rue Gambetta → Église Saint-Jean-Baptiste → oceanfront', url:'https://www.google.com/maps/search/?api=1&query=Eglise+Saint+Jean+Baptiste+Saint+Jean+de+Luz', sub:'Maison Adam for macarons 🍬'},
+      {t:'16:00', type:'drive', ic:'🚗', text:'Depart for Bilbao'},
+      {t:'17:45', type:'hotel', ic:'🏠', text:'Arrive Bilbao'},
+      {t:'Evening', type:'food', ic:'🍢', text:'Casco Viejo pintxos crawl', url:'https://www.google.com/maps/search/?api=1&query=Casco+Viejo+Bilbao', sub:'Plaza Nueva · Mercado de la Ribera area'},
+    ]
+  },
+  {
+    n:10, date:'2026-05-21', wd:'Thursday', mo:'May 21',
+    title:'Bilbao + Airport', sub:'Last Morning & Fly Home', emoji:'✈️',
+    hl:'Guggenheim Museum · Flight 20:25 · ¡Hasta luego!',
+    accom:null,
+    notes:'Flight 20:25 from Bilbao Airport. Target airport arrival: 17:55. Airport ~15 min from center.',
+    acts:[
+      {t:'Morning', type:'coff', ic:'☕', text:'Slow morning, breakfast'},
+      {t:'Mid-morning', type:'cult', ic:'🎨', text:'Guggenheim Museum Bilbao — 1.5–2 h', url:'https://www.google.com/maps/search/?api=1&query=Guggenheim+Museum+Bilbao', sub:'"Puppy" by Jeff Koons out front · "Maman" spider behind'},
+      {t:'Afternoon', type:'view', ic:'🚡', text:'Funicular de Artxanda — panoramic city view', url:'https://www.google.com/maps/search/?api=1&query=Funicular+de+Artxanda'},
+      {t:'Afternoon', type:'food', ic:'🛒', text:'Mercado de la Ribera', url:'https://www.google.com/maps/search/?api=1&query=Mercado+de+la+Ribera+Bilbao'},
+      {t:'Optional', type:'view', ic:'💧', text:"Salto del Nervión — Spain's tallest waterfall cliffs (~1 h south)", url:'https://www.google.com/maps/search/?api=1&query=Mirador+Salto+del+Nervion', sub:'Skip if foggy, dry, or timing tight'},
+      {t:'16:30', type:'drive', ic:'🚗', text:'Return rental car at Bilbao Airport', url:'https://www.google.com/maps/search/?api=1&query=Bilbao+Airport'},
+      {t:'17:00', type:'drive', ic:'✅', text:'Check-in for 20:25 flight'},
+      {t:'20:25', type:'drive', ic:'✈️', text:'Fly home — ¡Buen viaje!'},
+    ]
+  },
+];
+
+// ── Date logic ──
+function localTripDate(value) {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
+const today = new Date(); today.setHours(0,0,0,0);
+const t0 = localTripDate(days[0].date);
+const t9 = localTripDate(days[days.length - 1].date);
+const idx = Math.floor((today - t0) / 86400000);
+const before = today < t0;
+const during = today >= t0 && today <= t9;
+const after  = today > t9;
+const daysLeft = Math.ceil((t0 - today) / 86400000);
+const defaultOpenIndex = during ? idx : (before ? 0 : days.length - 1);
+
+// ── Trip progress bar ──
+(function(){
+  const wrap = document.getElementById('progressWrap');
+  if (!wrap) return;
+
+  const dotsEl = document.createElement('div');
+  dotsEl.className = 'progress-dots';
+
+  days.forEach((d, i) => {
+    const dot = document.createElement('a');
+    dot.href = `#day-${d.n}`;
+    dot.className = 'progress-dot';
+    dot.title = `Day ${d.n} — ${d.title}`;
+    if (during && i === idx)    dot.classList.add('today');
+    else if (localTripDate(d.date) < today) dot.classList.add('done');
+    else                        dot.classList.add('future');
+    dotsEl.appendChild(dot);
+  });
+
+  const label = document.createElement('div');
+  label.className = 'progress-label';
+  if (before) {
+    label.innerHTML = `<b>${daysLeft}</b> day${daysLeft === 1 ? '' : 's'} until departure`;
+  } else if (during) {
+    const remaining = days.length - idx - 1;
+    label.innerHTML = `Day <b>${idx + 1}</b> of ${days.length} · <b>${remaining}</b> day${remaining === 1 ? '' : 's'} left`;
+  } else {
+    label.innerHTML = `<b>Trip complete</b> — 10 days, ¡qué aventura!`;
+  }
+
+  wrap.appendChild(dotsEl);
+  wrap.appendChild(label);
+})();
+
+// ── Today banner ──
+(function(){
+  const card  = document.getElementById('todayCard');
+  const label = document.getElementById('todayLabel');
+  const title = document.getElementById('todayTitle');
+  const summ  = document.getElementById('todaySummary');
+  const icon  = card.querySelector('.today-icon');
+
+  if (before) {
+    card.className = 'today-card pre';
+    icon.textContent = '🗓️';
+    label.style.color = 'var(--teal)';
+    label.textContent = daysLeft === 1 ? 'Trip starts tomorrow!' : `Trip starts in ${daysLeft} days`;
+    title.textContent = 'Day 1 — Bilbao';
+    summ.innerHTML = days[0].hl + `<br><a class="today-link" href="#day-1" style="color:var(--teal)">View Day 1 →</a>`;
+  } else if (during) {
+    const d = days[idx];
+    card.className = 'today-card';
+    icon.textContent = d.emoji;
+    label.textContent = `Today · Day ${d.n} of 10`;
+    title.textContent = d.title;
+    summ.innerHTML = d.hl + `<br><a class="today-link" href="#day-${d.n}">Jump to today →</a>`;
+  } else {
+    card.className = 'today-card done';
+    icon.textContent = '🎉';
+    label.style.color = 'var(--green)';
+    label.textContent = 'Trip completed!';
+    title.textContent = 'Northern Spain — May 12–21, 2026';
+    summ.textContent = '¡Qué aventura! What a trip.';
+  }
+})();
+
+// ── Nav pills ──
+const nav = document.getElementById('dayNav');
+days.forEach(d => {
+  const isActive = during && d.n === idx + 1;
+  const isPast   = localTripDate(d.date) < today;
+  const a = document.createElement('a');
+  a.href = `#day-${d.n}`;
+  a.className = 'day-pill' + (isActive ? ' active' : '') + (isPast && !isActive ? ' past' : '');
+  a.innerHTML = `${d.emoji} Day ${d.n}`;
+  a.addEventListener('click', () => {
+    const dayCard = document.getElementById(`day-${d.n}`);
+    if (dayCard) dayCard.classList.add('open');
+  });
+  nav.appendChild(a);
+});
+
+// ── Map link helper ──
+function mapLink(url) {
+  if (!url) return '';
+  return `<a class="mlink" href="${url}" target="_blank" rel="noopener">
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Map
+  </a>`;
+}
+
+// ── Copy address helper ──
+function copyBtn(text) {
+  if (!text) return '';
+  const safe = text.replace(/"/g, '&quot;');
+  return `<button class="copy-btn" onclick="copyAddr(this,'${safe}')" title="Copy address">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    <span>Copy</span>
+  </button>`;
+}
+function copyAddr(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Copied!</span>`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span>Copy</span>`;
+    }, 2000);
+  });
+}
+
+// ── Timeline cards ──
+const tl = document.getElementById('timeline');
+days.forEach((d, i) => {
+  const isActive = during && d.n === idx + 1;
+  const isOpen = i === defaultOpenIndex;
+  const isPast   = localTripDate(d.date) < today;
+
+  // activities
+  const actsHTML = d.acts.map(a => `
+    <div class="act-item t-${a.type}">
+      <div class="act-icon">${a.ic}</div>
+      <div class="act-content">
+        <div class="act-time">${a.t}</div>
+        <div class="act-text">${a.text}${a.booked ? '<span class="booked">✓ Booked</span>' : ''}</div>
+        ${a.sub ? `<div class="act-sub">${a.sub}</div>` : ''}
+        ${mapLink(a.url)}
+      </div>
+    </div>`).join('');
+
+  // accommodation
+  const accumHTML = d.accom ? `
+    <div class="accom">
+      <div class="accom-icon">🏨</div>
+      <div class="accom-info">
+        <div class="accom-label">Accommodation</div>
+        <div class="accom-name">${d.accom.name}</div>
+        ${d.accom.addr ? `<div class="accom-addr">${d.accom.addr}</div>` : ''}
+      </div>
+      ${d.accom.url ? mapLink(d.accom.url) : ''}
+      ${d.accom.addr ? copyBtn(d.accom.addr) : ''}
+    </div>` : '';
+
+  // notes
+  const notesHTML = d.notes ? `<div class="notes"><b>📋 Note</b>${d.notes}</div>` : '';
+
+  // fuel tip
+  const fuelHTML = d.fuel ? `
+    <div class="fuel-tip">
+      <div class="fuel-tip-icon">⛽</div>
+      <div class="fuel-tip-body"><b>Fuel reminder</b>${d.fuel}</div>
+    </div>` : '';
+
+  // nearby / skipped
+  let nearbyHTML = '';
+  if (d.nearby && d.nearby.length) {
+    const items = d.nearby.map(n => `
+      <div class="act-item t-view">
+        <div class="act-icon">${n.ic}</div>
+        <div class="act-content">
+          <div class="act-text">${n.text}</div>
+          ${n.sub ? `<div class="act-sub">${n.sub}</div>` : ''}
+          ${mapLink(n.url)}
+        </div>
+      </div>`).join('');
+
+    nearbyHTML = `
+      <div class="nearby-section">
+        <button class="nearby-toggle" onclick="toggleNearby(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          Also nearby — skipped to keep day manageable
+        </button>
+        <div class="nearby-list">${items}</div>
+      </div>`;
+  }
+
+  const card = document.createElement('div');
+  card.id = `day-${d.n}`;
+  card.className = 'day-card' + (isActive ? ' active' : '') + (isOpen ? ' open' : '') + (isPast ? ' past' : '');
+  card.style.animationDelay = `${i * 0.045}s`;
+
+  card.innerHTML = `
+    <div class="day-header">
+      <div class="day-num">${d.n}</div>
+      <div class="day-meta">
+        <div class="day-date">${d.wd}, ${d.mo}${isActive ? ' · Today' : ''}</div>
+        <div class="day-title">${d.title}</div>
+        <div class="day-hl">${d.hl}</div>
+      </div>
+      <div class="day-emoji">${d.emoji}</div>
+      <div class="chevron">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-body-inner">
+        <div class="day-body-pad">
+          <div class="act-list">${actsHTML}</div>
+          ${accumHTML}
+          ${notesHTML}
+          ${fuelHTML}
+          ${nearbyHTML}
+        </div>
+      </div>
+    </div>`;
+
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('a, button')) return;
+    card.classList.toggle('open');
+  });
+
+  tl.appendChild(card);
+});
+
+// ── Nearby toggle ──
+function toggleNearby(btn) {
+  btn.classList.toggle('open');
+  const list = btn.nextElementSibling;
+  list.classList.toggle('open');
+}
+
+// auto-scroll to today
+if (during) {
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`day-${idx+1}`);
+    if (el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 400);
+  });
+}
+
+// ── Service worker ──
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
